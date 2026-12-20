@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "머니머니",
+    "slug": "moneymoney-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "moneymoney",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.kkomabot.moneymoney",
+      "buildNumber": "1",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDisplayName": "머니머니",
+        "CFBundleDevelopmentRegion": "ko",
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleName": "머니머니"
+      }
+    },
+    "android": {
+      "package": "com.kkomabot.moneymoney"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "머니머니",
+      "lang": "ko",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "locales": {
+      "ko": "./locales/ko.json"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-web-browser",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFFFF"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
