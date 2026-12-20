@@ -1,0 +1,121 @@
+appId: com.kkomabot.moneymoney
+---
+# 홈
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: "주요 코인|최신 뉴스|머니머니"
+    timeout: 25000
+    optional: true
+- waitForAnimationToEnd
+- wait: 3000
+- takeScreenshot: 01_home
+- swipe:
+    start: "50%, 72%"
+    end: "50%, 32%"
+    duration: 900
+- wait: 1800
+- swipe:
+    start: "50%, 32%"
+    end: "50%, 72%"
+    duration: 900
+- wait: 1500
+# 시세
+- tapOn: "시세"
+- waitForAnimationToEnd
+- wait: 3000
+- takeScreenshot: 02_market
+- swipe:
+    start: "50%, 72%"
+    end: "50%, 35%"
+    duration: 900
+- wait: 1500
+- swipe:
+    start: "50%, 35%"
+    end: "50%, 72%"
+    duration: 900
+- wait: 1000
+- tapOn:
+    point: "45%, 50%"
+- waitForAnimationToEnd
+- wait: 3000
+- takeScreenshot: 02b_market_detail
+- swipe:
+    start: "1%, 50%"
+    end: "85%, 50%"
+    duration: 500
+- waitForAnimationToEnd
+- wait: 1200
+# 예금·카드
+- tapOn: "예금·카드"
+- waitForAnimationToEnd
+- wait: 2500
+- swipe:
+    start: "50%, 72%"
+    end: "50%, 35%"
+    duration: 900
+- wait: 1800
+- swipe:
+    start: "50%, 35%"
+    end: "50%, 72%"
+    duration: 900
+- wait: 800
+- tapOn: "카드"
+- waitForAnimationToEnd
+- wait: 2500
+- swipe:
+    start: "50%, 72%"
+    end: "50%, 32%"
+    duration: 900
+- wait: 1800
+- swipe:
+    start: "50%, 32%"
+    end: "50%, 72%"
+    duration: 900
+- wait: 800
+# 내 투자
+- tapOn: "내 투자"
+- waitForAnimationToEnd
+- wait: 3000
+# 커뮤니티
+- tapOn: "커뮤니티"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "커뮤니티 이용 안내"
+    timeout: 20000
+    optional: true
+- wait: 2000
+- tapOn:
+    text: "커뮤니티 이용 안내"
+    optional: true
+- waitForAnimationToEnd
+- wait: 2500
+- takeScreenshot: 03_community_ugc
+# 신고
+- tapOn:
+    text: "신고"
+    optional: true
+- wait: 3000
+- takeScreenshot: 04_report_dialog
+- tapOn:
+    text: "취소"
+    optional: true
+- wait: 1500
+# 차단(작성자 숨기기)
+- tapOn:
+    text: "이 작성자 숨기기"
+    optional: true
+- wait: 3000
+- takeScreenshot: 05_block_dialog
+- tapOn:
+    text: "숨기기"
+    optional: true
+- wait: 2500
+- takeScreenshot: 06_after_block
+- swipe:
+    start: "1%, 50%"
+    end: "85%, 50%"
+    duration: 500
+- waitForAnimationToEnd
+- wait: 3000
+- takeScreenshot: 07_community_after_block

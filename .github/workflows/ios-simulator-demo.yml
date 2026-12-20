@@ -1,0 +1,118 @@
+# 머니머니 iOS 시뮬레이터 앱 심사 시연 영상 (App Review 2.1 요청 대응)
+# 수동 실행만. 비밀값 필요 없음.
+name: iOS Simulator Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  demo:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
+          xcodebuild -version
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Patch expo-modules-jsi for Xcode 26.2+
+        run: python3 scripts/patch-expo-modules-jsi.py
+
+      - name: Expo prebuild
+        run: npx expo prebuild --platform ios --clean --no-install
+
+      - name: CocoaPods
+        working-directory: ios
+        run: pod install
+
+      - name: Pick & boot simulator
+        run: |
+          xcrun simctl list devices available
+          SEL=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys,re
+          d=json.load(sys.stdin)["devices"]
+          best=None
+          for rt,devs in d.items():
+            m=re.search(r"iOS-(\d+)-(\d+)",rt)
+            if not m: continue
+            ver=(int(m.group(1)),int(m.group(2)))
+            for x in devs:
+              if not x.get("isAvailable",True): continue
+              n=x["name"]
+              if "iPhone" not in n: continue
+              score=(ver, 2 if "Pro Max" in n else 1 if "Pro" in n else 0)
+              if best is None or score>best[0]: best=(score,x["udid"],n,rt)
+          print(best[1], "|", best[2], "|", best[3])
+          ')
+          echo "selected: $SEL"
+          UDID=$(echo "$SEL" | cut -d'|' -f1 | tr -d ' ')
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          echo "$SEL" > /tmp/sim_selected.txt
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+
+      - name: Build Release for simulator
+        run: |
+          WS=$(ls -d ios/*.xcworkspace | head -1)
+          SCHEME=$(basename "$WS" .xcworkspace)
+          echo "workspace=$WS scheme=$SCHEME"
+          set -o pipefail
+          xcodebuild build -workspace "$WS" -scheme "$SCHEME" -configuration Release \
+            -sdk iphonesimulator -destination "id=$UDID" -derivedDataPath build/sim \
+            CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES \
+            > "$RUNNER_TEMP/build.log" 2>&1 || { grep -E "error:" "$RUNNER_TEMP/build.log" | head -40; tail -60 "$RUNNER_TEMP/build.log"; exit 1; }
+          grep -E "BUILD (SUCCEEDED|FAILED)" "$RUNNER_TEMP/build.log" || true
+          APP=$(find build/sim/Build/Products/Release-iphonesimulator -maxdepth 1 -name "*.app" | head -1)
+          echo "APP=$APP"; ls "$APP" | head -30
+          test -f "$APP/main.jsbundle" && echo "jsbundle present"
+          echo "APP=$APP" >> "$GITHUB_ENV"
+
+      - name: Install app & Maestro
+        run: |
+          xcrun simctl install "$UDID" "$APP"
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          export PATH="$HOME/.maestro/bin:$PATH"
+          maestro --version
+
+      - name: Record demo
+        run: |
+          export PATH="$HOME/.maestro/bin:$PATH"
+          OUT=/tmp/demo; mkdir -p $OUT
+          xcrun simctl io "$UDID" recordVideo --codec=h264 --force $OUT/moneymoney_app_review_demo.mp4 > /tmp/rec.log 2>&1 &
+          REC_PID=$!
+          sleep 3
+          maestro --device "$UDID" test --debug-output $OUT/maestro-debug ios-ci/demo-flow.yaml 2>&1 | tee $OUT/maestro.log || echo "maestro failed"
+          sleep 2
+          kill -INT $REC_PID || true
+          wait $REC_PID || true
+          sleep 2
+          cat /tmp/rec.log || true
+
+      - name: Collect outputs
+        if: always()
+        run: |
+          OUT=/tmp/demo; mkdir -p $OUT
+          cp /tmp/sim_selected.txt $OUT/simulator.txt || true
+          # maestro screenshots land in cwd
+          find . -maxdepth 2 -name "0*.png" -newer ios-ci/demo-flow.yaml -exec cp {} $OUT/ \; || true
+          find $OUT/maestro-debug -name "*.png" -exec cp {} $OUT/ \; 2>/dev/null || true
+          ls -lhR $OUT
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of default=nw=1 $OUT/moneymoney_app_review_demo.mp4 || true
+
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: moneymoney-app-review-demo
+          path: /tmp/demo
+          retention-days: 7
