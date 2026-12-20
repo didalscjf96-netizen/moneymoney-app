@@ -73,57 +73,47 @@ appId: com.kkomabot.moneymoney
     timeout: 2500
     optional: true
 - takeScreenshot: 04_portfolio
-# 커뮤니티
+# 커뮤니티 (05_community.png 실측: 첫 글 제목 중심 y≈26%)
 - tapOn:
     point: "90%, 94%"
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "커뮤니티 이용 안내"
-    timeout: 12000
-    optional: true
-- extendedWaitUntil:
     visible: "__mm_pause__"
-    timeout: 1500
+    timeout: 5000
     optional: true
 - takeScreenshot: 05_community
 - tapOn:
-    text: "커뮤니티 이용 안내"
-    optional: true
+    point: "40%, 26%"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "__mm_pause__"
-    timeout: 2500
+    timeout: 3000
     optional: true
 - takeScreenshot: 06_community_post
-# 신고
+# 신고 (게시글 화면 액션 줄 계산: y≈35%) → 확인창 '취소'(왼쪽)
 - tapOn:
-    text: "신고"
-    index: 0
-    optional: true
+    point: "50%, 35%"
 - extendedWaitUntil:
     visible: "__mm_pause__"
     timeout: 2500
     optional: true
 - takeScreenshot: 07_report_dialog
 - tapOn:
-    text: "취소"
-    optional: true
+    point: "35%, 55%"
 - extendedWaitUntil:
     visible: "__mm_pause__"
     timeout: 1500
     optional: true
-# 차단(작성자 숨기기)
+# 이 작성자 숨기기 (같은 줄 오른쪽, x≈68%) → 확인창 '취소'(왼쪽)
 - tapOn:
-    text: "이 작성자 숨기기"
-    optional: true
+    point: "68%, 35%"
 - extendedWaitUntil:
     visible: "__mm_pause__"
     timeout: 2500
     optional: true
 - takeScreenshot: 08_block_dialog
 - tapOn:
-    text: "취소"
-    optional: true
+    point: "35%, 55%"
 - extendedWaitUntil:
     visible: "__mm_pause__"
     timeout: 2000
