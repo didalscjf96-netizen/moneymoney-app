@@ -1,36 +1,38 @@
 appId: com.kkomabot.moneymoney
 ---
-# 홈
-- launchApp:
-    stopApp: true
-- extendedWaitUntil:
-    visible: "주요 코인|최신 뉴스|머니머니"
-    timeout: 25000
-    optional: true
-- waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "__mm_pause__"
-    timeout: 3000
-    optional: true
-- takeScreenshot: 01_home
-- swipe:
-    start: "50%, 72%"
-    end: "50%, 32%"
-    duration: 900
-- extendedWaitUntil:
-    visible: "__mm_pause__"
-    timeout: 1800
-    optional: true
-- swipe:
-    start: "50%, 32%"
-    end: "50%, 72%"
-    duration: 900
+# iOS 홈 화면에서 시작 → 앱 실행
 - extendedWaitUntil:
     visible: "__mm_pause__"
     timeout: 1500
     optional: true
-# 시세
-- tapOn: "시세"
+- launchApp:
+    stopApp: true
+- waitForAnimationToEnd
+# 홈
+- extendedWaitUntil:
+    visible: "__mm_pause__"
+    timeout: 3500
+    optional: true
+- takeScreenshot: 01_home
+- swipe:
+    start: "50%, 72%"
+    end: "50%, 35%"
+    duration: 800
+- extendedWaitUntil:
+    visible: "__mm_pause__"
+    timeout: 1500
+    optional: true
+- swipe:
+    start: "50%, 35%"
+    end: "50%, 72%"
+    duration: 800
+- extendedWaitUntil:
+    visible: "__mm_pause__"
+    timeout: 800
+    optional: true
+# 시세 (탭바 좌표: 01_home.png 실측)
+- tapOn:
+    point: "30%, 93.7%"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "__mm_pause__"
@@ -40,99 +42,50 @@ appId: com.kkomabot.moneymoney
 - swipe:
     start: "50%, 72%"
     end: "50%, 35%"
-    duration: 900
+    duration: 800
 - extendedWaitUntil:
     visible: "__mm_pause__"
     timeout: 1500
     optional: true
-- swipe:
-    start: "50%, 35%"
-    end: "50%, 72%"
-    duration: 900
-- extendedWaitUntil:
-    visible: "__mm_pause__"
-    timeout: 1000
-    optional: true
+# 예금·카드
 - tapOn:
-    point: "45%, 50%"
+    point: "50%, 93.7%"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "__mm_pause__"
     timeout: 3000
     optional: true
-- takeScreenshot: 02b_market_detail
-- swipe:
-    start: "1%, 50%"
-    end: "85%, 50%"
-    duration: 500
-- waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "__mm_pause__"
-    timeout: 1200
-    optional: true
-# 예금·카드
-- tapOn: "예금·카드"
-- waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "__mm_pause__"
-    timeout: 2500
-    optional: true
+- takeScreenshot: 03_deposit_card
 - swipe:
     start: "50%, 72%"
     end: "50%, 35%"
-    duration: 900
+    duration: 800
 - extendedWaitUntil:
     visible: "__mm_pause__"
     timeout: 1800
     optional: true
-- swipe:
-    start: "50%, 35%"
-    end: "50%, 72%"
-    duration: 900
-- extendedWaitUntil:
-    visible: "__mm_pause__"
-    timeout: 800
-    optional: true
-- tapOn: "카드"
+# 내 투자
+- tapOn:
+    point: "70%, 93.7%"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "__mm_pause__"
     timeout: 2500
     optional: true
-- swipe:
-    start: "50%, 72%"
-    end: "50%, 32%"
-    duration: 900
-- extendedWaitUntil:
-    visible: "__mm_pause__"
-    timeout: 1800
-    optional: true
-- swipe:
-    start: "50%, 32%"
-    end: "50%, 72%"
-    duration: 900
-- extendedWaitUntil:
-    visible: "__mm_pause__"
-    timeout: 800
-    optional: true
-# 내 투자
-- tapOn: "내 투자"
-- waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "__mm_pause__"
-    timeout: 3000
-    optional: true
+- takeScreenshot: 04_portfolio
 # 커뮤니티
-- tapOn: "커뮤니티"
+- tapOn:
+    point: "90%, 93.7%"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "커뮤니티 이용 안내"
-    timeout: 20000
+    timeout: 12000
     optional: true
 - extendedWaitUntil:
     visible: "__mm_pause__"
-    timeout: 2000
+    timeout: 1500
     optional: true
+- takeScreenshot: 05_community
 - tapOn:
     text: "커뮤니티 이용 안내"
     optional: true
@@ -141,16 +94,17 @@ appId: com.kkomabot.moneymoney
     visible: "__mm_pause__"
     timeout: 2500
     optional: true
-- takeScreenshot: 03_community_ugc
+- takeScreenshot: 06_community_post
 # 신고
 - tapOn:
     text: "신고"
+    index: 0
     optional: true
 - extendedWaitUntil:
     visible: "__mm_pause__"
-    timeout: 3000
+    timeout: 2500
     optional: true
-- takeScreenshot: 04_report_dialog
+- takeScreenshot: 07_report_dialog
 - tapOn:
     text: "취소"
     optional: true
@@ -164,24 +118,14 @@ appId: com.kkomabot.moneymoney
     optional: true
 - extendedWaitUntil:
     visible: "__mm_pause__"
-    timeout: 3000
-    optional: true
-- takeScreenshot: 05_block_dialog
-- tapOn:
-    text: "숨기기"
-    optional: true
-- extendedWaitUntil:
-    visible: "__mm_pause__"
     timeout: 2500
     optional: true
-- takeScreenshot: 06_after_block
-- swipe:
-    start: "1%, 50%"
-    end: "85%, 50%"
-    duration: 500
-- waitForAnimationToEnd
+- takeScreenshot: 08_block_dialog
+- tapOn:
+    text: "취소"
+    optional: true
 - extendedWaitUntil:
     visible: "__mm_pause__"
-    timeout: 3000
+    timeout: 2000
     optional: true
-- takeScreenshot: 07_community_after_block
+- takeScreenshot: 09_post_end

@@ -97,6 +97,20 @@ jobs:
           wait $REC_PID || true
           sleep 2
           cat /tmp/rec.log || true
+          # 녹화 앞부분(Maestro 드라이버 준비 중 iOS 홈 화면 대기)을 잘라 앱 실행 약 1.5초 전부터 남김
+          cp $OUT/moneymoney_app_review_demo.mp4 $OUT/moneymoney_app_review_demo_full.mp4 || true
+          START=$(ffmpeg -v error -i $OUT/moneymoney_app_review_demo_full.mp4 -vf "fps=2,scale=16:32,format=gray" -f rawvideo - | python3 -c '
+          import sys
+          d=sys.stdin.buffer.read(); n=512
+          for i in range(len(d)//n):
+              f=d[i*n:(i+1)*n]
+              if sum(f)/n > 225:
+                  print(max(0, i/2 - 1.5)); break
+          else:
+              print(0)
+          ')
+          echo "trim start=$START"
+          ffmpeg -v error -y -ss "$START" -i $OUT/moneymoney_app_review_demo_full.mp4 -vf "fps=30" -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart $OUT/moneymoney_app_review_demo.mp4 || cp $OUT/moneymoney_app_review_demo_full.mp4 $OUT/moneymoney_app_review_demo.mp4
 
       - name: Collect outputs
         if: always()
