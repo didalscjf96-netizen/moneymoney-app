@@ -90,9 +90,9 @@ appId: com.kkomabot.moneymoney
     timeout: 3000
     optional: true
 - takeScreenshot: 06_community_post
-# 신고 (게시글 화면 액션 줄 계산: y≈35%) → 확인창 '취소'(왼쪽)
+# 신고 (06_community_post.png 실측: 버튼 중심 x≈51%, y≈36.6%) → 확인창 '취소'(왼쪽)
 - tapOn:
-    point: "50%, 35%"
+    point: "51%, 37%"
 - extendedWaitUntil:
     visible: "__mm_pause__"
     timeout: 2500
@@ -104,9 +104,9 @@ appId: com.kkomabot.moneymoney
     visible: "__mm_pause__"
     timeout: 1500
     optional: true
-# 이 작성자 숨기기 (같은 줄 오른쪽, x≈68%) → 확인창 '취소'(왼쪽)
+# 이 작성자 숨기기 (같은 줄 오른쪽, 실측 x≈67%, y≈36.6%) → 확인창 '취소'(왼쪽)
 - tapOn:
-    point: "68%, 35%"
+    point: "67%, 37%"
 - extendedWaitUntil:
     visible: "__mm_pause__"
     timeout: 2500
