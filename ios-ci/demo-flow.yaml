@@ -32,7 +32,7 @@ appId: com.kkomabot.moneymoney
     optional: true
 # 시세 (탭바 좌표: 01_home.png 실측)
 - tapOn:
-    point: "30%, 93.7%"
+    point: "30%, 94%"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "__mm_pause__"
@@ -49,7 +49,7 @@ appId: com.kkomabot.moneymoney
     optional: true
 # 예금·카드
 - tapOn:
-    point: "50%, 93.7%"
+    point: "50%, 94%"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "__mm_pause__"
@@ -66,7 +66,7 @@ appId: com.kkomabot.moneymoney
     optional: true
 # 내 투자
 - tapOn:
-    point: "70%, 93.7%"
+    point: "70%, 94%"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "__mm_pause__"
@@ -75,7 +75,7 @@ appId: com.kkomabot.moneymoney
 - takeScreenshot: 04_portfolio
 # 커뮤니티
 - tapOn:
-    point: "90%, 93.7%"
+    point: "90%, 94%"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "커뮤니티 이용 안내"
